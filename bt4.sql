@@ -33,3 +33,27 @@ where Status ='Canceled';
 select * from ORDERS
 where IsDeleted=0;
 
+-- So sánh Hard Delete vs Soft Delete
+
+-- Giải phóng dung lượng:
+-- Hard Delete: tốt (xóa luôn dữ liệu)
+-- Soft Delete: không giảm dung lượng
+
+-- Tốc độ truy vấn:
+-- Hard Delete: nhanh hơn
+-- Soft Delete: chậm hơn (phải thêm điều kiện lọc)
+
+-- Lịch sử / kiểm toán:
+-- Hard Delete: mất hoàn toàn dữ liệu
+-- Soft Delete: vẫn giữ đầy đủ
+
+-- Khả năng khôi phục:
+-- Hard Delete: không thể khôi phục
+-- Soft Delete: có thể khôi phục
+
+-- An toàn dữ liệu:
+-- Hard Delete: rủi ro cao
+-- Soft Delete: an toàn hơn
+
+-- Chọn cách 2 soft vì store thì cần lưu lịch sử mua hàng rất quan trọng còn có thể khôi  phục dữ liệu khi cần
+
